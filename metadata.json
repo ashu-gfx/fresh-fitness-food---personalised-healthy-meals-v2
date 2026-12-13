@@ -1,0 +1,6 @@
+{
+  "name": "Fresh Fitness Food — Personalised Healthy Meals",
+  "description": "Precision macro-balanced, chef-prepared ready-to-eat meals tailored to your biometrics, lifestyle, and fitness goals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

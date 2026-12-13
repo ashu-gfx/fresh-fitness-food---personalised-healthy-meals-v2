@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-script: "Caveat", cursive;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+
+  --color-cream: #FAF7E8;
+  --color-cream-dark: #EFEAD2;
+  --color-forest: #0E4D36;
+  --color-forest-deep: #093826;
+  --color-lime: #C8F135;
+  --color-lime-hover: #B8E220;
+  --color-orange: #F26522;
+  --color-orange-deep: #D95012;
+  --color-ink: #12231B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #FAF7E8;
+    color: #12231B;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-script {
+    font-family: var(--font-script);
+  }
+}
+
+/* Ticket / Coupon notched sides for Plan Comparison Cards */
+.ticket-card {
+  position: relative;
+}
+
+.ticket-notch-left,
+.ticket-notch-right {
+  position: absolute;
+  top: 58%;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background-color: #0E4D36;
+  z-index: 10;
+}
+
+.ticket-notch-left {
+  left: -13px;
+  transform: translateY(-50%);
+}
+
+.ticket-notch-right {
+  right: -13px;
+  transform: translateY(-50%);
+}
+
+/* Folded corner effect for How It Works cards */
+.folded-card {
+  position: relative;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%);
+}
+
+.folded-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(135deg, #1E7150 50%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Scalloped lime frame for Founder Quote */
+.scalloped-lime-box {
+  background-color: #C8F135;
+  background-image: radial-gradient(circle at 12px 0, #FAF7E8 6px, transparent 6.5px),
+    radial-gradient(circle at 12px 100%, #FAF7E8 6px, transparent 6.5px);
+  background-size: 24px 100%;
+  background-repeat: repeat-x;
+}
+
+/* Custom scrollbar hiding for horizontal mobile carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
